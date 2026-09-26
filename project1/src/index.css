@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
