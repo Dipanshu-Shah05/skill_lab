@@ -1,0 +1,21 @@
+ticket_text,expected_category,expected_priority,expected_sentiment,expected_team
+"We are seeing fraudulent charges on our company card and this is unacceptable.",Billing,P1,Angry,Payments Team
+"I was charged twice this month and the repeated billing is frustrating.",Billing,P2,Frustrated,Payments Team
+"The invoice shows an extra seat that I did not add.",Billing,P3,Neutral,Payments Team
+"Thanks, could you explain how the annual billing discount works?",Billing,P4,Satisfied,Payments Team
+"This refund is still missing and the delay is unacceptable.",Billing,P2,Angry,Payments Team
+"The checkout service is down for all customers after today's release. This is unacceptable.",Bug report,P1,Angry,Technical Support Team
+"The app crashes every time I open a saved report and it is frustrating.",Bug report,P2,Frustrated,Technical Support Team
+"The export date is one day earlier than expected.",Bug report,P3,Neutral,Technical Support Team
+"Thanks, the chart now loads correctly on my laptop.",Bug report,P3,Satisfied,Technical Support Team
+"The search box is still not returning matches, and I am disappointed.",Bug report,P3,Frustrated,Technical Support Team
+"My account may have been hacked; I am furious that my details could be exposed.",Account,P1,Angry,Account Support Team
+"I am locked out and cannot sign in before my shift. This is frustrating.",Account,P2,Frustrated,Account Support Team
+"Please update the display name on my profile.",Account,P3,Neutral,Account Support Team
+"Thanks, how do I change the email address on my account?",Account,P4,Satisfied,Account Support Team
+"Two-factor codes keep arriving too late and I cannot access my account. This is annoying.",Account,P2,Frustrated,Account Support Team
+"The entire help portal is offline for all customers; this is unacceptable.",Other,P1,Angry,General Support Team
+"My delivery tracking link has not updated, and this delay is frustrating.",Other,P3,Frustrated,General Support Team
+"Could you tell me what your weekend support hours are? Thanks.",Other,P4,Satisfied,General Support Team
+"I would like to suggest a suitable time for our next training session.",Other,P4,Neutral,General Support Team
+"The meeting-room tablet is missing from the event venue.",Other,P3,Neutral,General Support Team

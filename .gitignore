@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.venv/
+backend/tickets.db
+.pytest_cache/

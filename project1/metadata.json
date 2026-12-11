@@ -1,6 +1,0 @@
-{
-  "name": "ExamPrep AI - Academic Study Kit Generator",
-  "description": "Transform raw study notes, lecture texts, and document images into structured key concepts, practice exam questions, and interactive flashcards.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

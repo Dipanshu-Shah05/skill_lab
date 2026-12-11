@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <title>Ticket Triage Assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Ticket Triage Assistant home">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>Ticket Triage Assistant</span>
+    </a>
+    <span class="mode-pill"><span class="status-dot"></span> Local demo mode</span>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-row">
+      <div>
+        <p class="eyebrow">SUPPORT OPERATIONS</p>
+        <h1>Good day, support team</h1>
+        <p class="welcome-copy">Triage customer messages, route them to the right team, and keep every case in view.</p>
+      </div>
+      <button class="button button-quiet" id="refreshButton" type="button" aria-label="Refresh dashboard">↻ <span>Refresh</span></button>
+    </section>
+
+    <section class="stat-grid" aria-label="Ticket summary">
+      <article class="stat-card stat-total"><div class="stat-label">Tickets triaged</div><div class="stat-value" id="totalCount">0</div><div class="stat-note">All saved tickets</div></article>
+      <article class="stat-card"><div class="stat-label">High priority</div><div class="stat-value" id="highCount">0</div><div class="stat-note">P1 and P2 tickets</div></article>
+      <article class="stat-card"><div class="stat-label">Needs attention</div><div class="stat-value" id="attentionCount">0</div><div class="stat-note">Angry or frustrated</div></article>
+      <article class="stat-card"><div class="stat-label">Teams involved</div><div class="stat-value" id="teamCount">0</div><div class="stat-note">Across saved tickets</div></article>
+    </section>
+
+    <section class="chart-grid" aria-label="Ticket charts">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Tickets by category</h2><p>Where requests are coming from</p></div><span class="chart-icon" aria-hidden="true">▥</span></div>
+        <div id="categoryChart" class="bar-chart" aria-label="Ticket volume by category"></div>
+      </article>
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><h2>Priority breakdown</h2><p>Urgency across your queue</p></div><span class="chart-icon urgency-icon" aria-hidden="true">◷</span></div>
+        <div id="priorityChart" class="bar-chart" aria-label="Ticket count by priority"></div>
+      </article>
+    </section>
+
+    <section class="work-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading"><div><p class="eyebrow">NEW REQUEST</p><h2>Triage a ticket</h2><p>Paste a customer message to get a suggested route and reply.</p></div><span class="step-badge">01</span></div>
+        <form id="ticketForm">
+          <label class="field-label" for="ticketText">Customer message</label>
+          <textarea id="ticketText" name="ticket_text" maxlength="2500" placeholder="Example: I was charged twice for my subscription this month…" required></textarea>
+          <div class="field-meta"><span>Keep personal or payment details out of the message.</span><span id="charCount">0 / 2500</span></div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" id="triageButton"><span aria-hidden="true">✦</span> Triage ticket</button>
+            <button class="button button-quiet" type="button" id="sampleButton">Load sample ticket</button>
+          </div>
+          <p class="form-status" id="singleStatus" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+
+      <article class="panel upload-panel">
+        <div class="panel-heading"><div><p class="eyebrow">BATCH WORKFLOW</p><h2>Process a CSV</h2><p>Queue several customer messages at once.</p></div><span class="step-badge">02</span></div>
+        <label class="drop-zone" id="dropZone" for="csvFile">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="drop-title">Drop your CSV here</span>
+          <span class="drop-hint">or <span class="browse-link">browse files</span></span>
+          <span class="file-name" id="fileName">CSV up to 2 MB · ticket_text or message column</span>
+          <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+        </label>
+        <button class="button button-primary button-wide" id="processCsvButton" type="button" disabled>Process CSV <span aria-hidden="true">→</span></button>
+        <p class="form-status" id="csvStatus" role="status" aria-live="polite"></p>
+        <a class="sample-link" href="/data/sample_tickets.csv" download>Download 36 sample tickets <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel" hidden>
+      <div class="panel-heading result-heading"><div><p class="eyebrow">TRIAGE RESULT</p><h2>Ticket summary</h2></div><button class="icon-button" id="closeResult" type="button" aria-label="Close result">×</button></div>
+      <div id="resultContent"></div>
+    </section>
+
+    <section class="panel tickets-panel">
+      <div class="table-topline">
+        <div class="panel-heading table-title"><div><p class="eyebrow">YOUR QUEUE</p><h2>Recent tickets</h2><p>Search and combine filters to find a saved ticket.</p></div></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search ticket text…" aria-label="Search tickets"></label>
+      </div>
+      <div class="filters" aria-label="Ticket filters">
+        <label>Category<select id="categoryFilter"><option value="">All categories</option><option>Billing</option><option>Bug report</option><option>Account</option><option>Other</option></select></label>
+        <label>Priority<select id="priorityFilter"><option value="">All priorities</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option></select></label>
+        <label>Sentiment<select id="sentimentFilter"><option value="">All sentiments</option><option>Angry</option><option>Frustrated</option><option>Neutral</option><option>Satisfied</option></select></label>
+        <label>Team<select id="teamFilter"><option value="">All teams</option><option>Payments Team</option><option>Technical Support Team</option><option>Account Support Team</option><option>General Support Team</option></select></label>
+        <button id="clearFilters" class="clear-filters" type="button">Clear filters</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Ticket</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Assigned team</th><th>Date</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty-state"><span class="empty-icon">▤</span><h3>No tickets yet</h3><p>Triage a message or import the sample CSV to see the queue fill up.</p><button class="button button-quiet" id="loadSamplesButton" type="button">Load sample ticket</button></div>
+      </div>
+      <div class="table-footer"><span id="resultCount">Showing 0 tickets</span><span>Newest first</span></div>
+    </section>
+
+    <footer class="page-footer"><span>Ticket Triage Assistant</span><span>Demo classifier · results are suggestions for agent review</span></footer>
+  </main>
+  <script src="/script.js" defer></script>
+</body>
+</html>
